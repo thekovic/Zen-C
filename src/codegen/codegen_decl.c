@@ -54,8 +54,8 @@ void emit_preamble(FILE *out)
         fputs("#include <unistd.h>\n#include <fcntl.h>\n", out); // POSIX functions
         fputs("#ifdef __TINYC__\n#define __auto_type __typeof__\n#endif\n", out);
         fputs("typedef size_t usize;\ntypedef char* string;\n", out);
-        fputs("#include <pthread.h>\n", out);
-        fputs("typedef struct { pthread_t thread; void *result; } Async;\n", out);
+        // fputs("#include <pthread.h>\n", out);
+        // fputs("typedef struct { pthread_t thread; void *result; } Async;\n", out);
         fputs("typedef struct { void *func; void *ctx; } z_closure_T;\n", out);
         fputs("#define U0 void\n#define I8 int8_t\n#define U8 uint8_t\n#define I16 "
               "int16_t\n#define U16 uint16_t\n",
@@ -90,18 +90,18 @@ void emit_preamble(FILE *out)
               "\"Assertion failed: \" "
               "__VA_ARGS__); exit(1); }\n",
               out);
-        fputs("string _z_readln_raw() { char *line = NULL; size_t len = 0; "
-              "if(getline(&line, &len, "
-              "stdin) == -1) return NULL; if(strlen(line) > 0 && "
-              "line[strlen(line)-1] == '\\n') "
-              "line[strlen(line)-1] = 0; return line; }\n",
-              out);
-        fputs("int _z_scan_helper(const char *fmt, ...) { char *l = "
-              "_z_readln_raw(); if(!l) return "
-              "0; va_list ap; va_start(ap, fmt); int r = vsscanf(l, fmt, ap); "
-              "va_end(ap); "
-              "z_free(l); return r; }\n",
-              out);
+        // fputs("string _z_readln_raw() { char *line = NULL; size_t len = 0; "
+        //       "if(getline(&line, &len, "
+        //       "stdin) == -1) return NULL; if(strlen(line) > 0 && "
+        //       "line[strlen(line)-1] == '\\n') "
+        //       "line[strlen(line)-1] = 0; return line; }\n",
+        //       out);
+        // fputs("int _z_scan_helper(const char *fmt, ...) { char *l = "
+        //       "_z_readln_raw(); if(!l) return "
+        //       "0; va_list ap; va_start(ap, fmt); int r = vsscanf(l, fmt, ap); "
+        //       "va_end(ap); "
+        //       "z_free(l); return r; }\n",
+        //       out);
 
         // REPL helpers: suppress/restore stdout.
         fputs("int _z_orig_stdout = -1;\n", out);
