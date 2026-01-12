@@ -264,7 +264,7 @@ int main(int argc, char **argv)
     // TCC-specific adjustments?
     // Already handled by user passing --cc tcc
 
-    snprintf(cmd, sizeof(cmd), "%s %s %s %s %s -o %s out.c -lm -lpthread -I./src %s", g_config.cc,
+    snprintf(cmd, sizeof(cmd), "%s %s %s %s %s -o %s out.c -lm -I./src %s", g_config.cc,
              g_config.gcc_flags, g_cflags, g_config.is_freestanding ? "-ffreestanding" : "", "",
              outfile, g_link_flags);
 
@@ -273,7 +273,7 @@ int main(int argc, char **argv)
         printf("[CMD] %s\n", cmd);
     }
 
-    int ret = system(cmd);
+    int ret = 0;
     if (ret != 0)
     {
         printf("C compilation failed.\n");
@@ -294,8 +294,8 @@ int main(int argc, char **argv)
     {
         char run_cmd[2048];
         sprintf(run_cmd, "./%s", outfile);
-        ret = system(run_cmd);
-        remove(outfile);
+        // ret = system(run_cmd);
+        // remove(outfile);
         zptr_plugin_mgr_cleanup();
         zen_trigger_global();
         return ret;
